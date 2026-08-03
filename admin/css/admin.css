@@ -1,0 +1,1350 @@
+/* Ovebot.ai admin styles */
+
+/* ── Shared wrap ─────────────────────────────────────────────────────────── */
+
+.ovebotai-wrap {
+	max-width: 860px;
+	margin: 0px auto;
+}
+
+/* ── Setup card ──────────────────────────────────────────────────────────── */
+
+.ovebotai-setup-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin-top: 20px;
+	overflow: clip; /* clips visually without blocking child scroll containers */
+}
+
+.ovebotai-setup-header {
+	padding: 24px 28px 0;
+}
+
+.ovebotai-logo {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ovebotai-logo a {
+	display: block;
+	line-height: 0;
+	text-decoration: none;
+}
+
+.ovebotai-logo img {
+	display: block;
+	max-width: 160px;
+	height: auto;
+}
+
+.ovebotai-logo h1 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 400;
+	color: #50575e;
+}
+
+/* ── Progress bar ────────────────────────────────────────────────────────── */
+
+.ovebotai-progress-track {
+	height: 3px;
+	background: #e0e0e0;
+	margin: 20px 0 0;
+}
+
+.ovebotai-progress-bar {
+	height: 100%;
+	background: #2271b1;
+	transition: width 0.35s ease;
+	width: 0;
+}
+
+/* ── Step dots ───────────────────────────────────────────────────────────── */
+
+.ovebotai-steps-nav {
+	padding: 0 28px;
+	margin-top: 20px;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.ovebotai-steps-nav-inner {
+	display: flex;
+	justify-content: space-between;
+	position: relative;
+	min-width: 480px;
+	width: 100%;
+}
+
+.ovebotai-steps-nav-inner::before {
+	content: '';
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	right: 16px;
+	height: 1px;
+	background: #c3c4c7;
+	z-index: 0;
+}
+
+.ovebotai-step-dot {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	z-index: 1;
+}
+
+.ovebotai-dot-circle {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #f0f0f1;
+	border: 2px solid #c3c4c7;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 600;
+	color: #787c82;
+	transition: all 0.2s;
+}
+
+.dot-check {
+	display: none;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.ovebotai-step-dot.is-active .ovebotai-dot-circle {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.ovebotai-step-dot.is-done .ovebotai-dot-circle {
+	background: #00a32a;
+	border-color: #00a32a;
+	color: #fff;
+}
+
+.ovebotai-step-dot.is-done .dot-num  { display: none; }
+.ovebotai-step-dot.is-done .dot-check { display: block; }
+
+.ovebotai-dot-label {
+	font-size: 11px;
+	color: #787c82;
+	white-space: nowrap;
+}
+
+.ovebotai-step-dot.is-active .ovebotai-dot-label { color: #2271b1; font-weight: 600; }
+.ovebotai-step-dot.is-done   .ovebotai-dot-label { color: #00a32a; }
+
+/* ── Panels ──────────────────────────────────────────────────────────────── */
+
+.ovebotai-panels {
+	padding: 28px 28px 4px;
+	min-height: 240px;
+}
+
+.ovebotai-panel h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.ovebotai-lead {
+	color: #50575e;
+	font-size: 14px;
+	margin: 0 0 20px;
+}
+
+#oveProductMsg {
+	transition: opacity 0.2s ease;
+}
+
+/* ── Connect box ─────────────────────────────────────────────────────────── */
+
+.ovebotai-connect-box {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	margin-top: 12px;
+}
+
+/* Stacked so a single button (Start Free) dominates, with the secondary
+   action reading as a plain link underneath it. */
+.ovebotai-connect-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+/* Secondary action: a <button> (it posts the OAuth connect form) that has to
+   look like a text link, so every native button style is stripped. */
+.ovebotai-btn-signin {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #2271b1;
+	cursor: pointer;
+}
+
+.ovebotai-btn-signin:hover,
+.ovebotai-btn-signin:focus {
+	color: #135e96;
+	text-decoration: underline;
+}
+
+/* Spacing above comes from .ovebotai-connect-box's gap. */
+.ovebotai-connect-hint {
+	margin: 0;
+	font-size: 12px;
+	color: #787c82;
+}
+
+.ovebotai-btn-connect {
+	font-size: 15px !important;
+	padding: 10px 24px !important;
+	height: auto !important;
+	background: #fff !important;
+	border-color: #2271b1 !important;
+	color: #2271b1 !important;
+}
+
+.ovebotai-btn-connect:hover {
+	background: #f0f6fc !important;
+}
+
+.ovebotai-btn-trial {
+	line-height: 1 !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	padding: 11px 28px !important;
+	height: auto !important;
+	background: #d63638 !important;
+	border-color: #b32d2e !important;
+	color: #fff !important;
+	text-decoration: none !important;
+	box-shadow: 0 2px 6px rgba(214, 54, 56, 0.35) !important;
+	transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.ovebotai-btn-trial:hover,
+.ovebotai-btn-trial:focus {
+	background: #b32d2e !important;
+	color: #fff !important;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(214, 54, 56, 0.45) !important;
+}
+
+/* ── Pages list ──────────────────────────────────────────────────────────── */
+
+.ovebotai-pages-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 340px;
+	overflow-y: auto;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 8px;
+	background: #fafafa;
+}
+
+.ovebotai-page-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	cursor: pointer;
+	padding: 10px 12px;
+	border-radius: 4px;
+	transition: background 0.15s;
+	border: 1px solid transparent;
+}
+
+.ovebotai-page-item:hover {
+	background: #f0f6fc;
+	border-color: #c8dff5;
+}
+
+.ovebotai-page-item input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.ovebotai-checkbox-mark {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	border: 2px solid #8c8f94;
+	border-radius: 3px;
+	background: #fff;
+	position: relative;
+	transition: border-color 0.15s, background 0.15s;
+	cursor: pointer;
+}
+
+.ovebotai-page-item input[type="checkbox"]:checked + .ovebotai-checkbox-mark {
+	background: #2271b1;
+	border-color: #2271b1;
+}
+
+.ovebotai-page-item input[type="checkbox"]:checked + .ovebotai-checkbox-mark::after {
+	content: '';
+	position: absolute;
+	left: 5px;
+	top: 1px;
+	width: 5px;
+	height: 9px;
+	border: 2px solid #fff;
+	border-top: none;
+	border-left: none;
+	transform: rotate(45deg);
+}
+
+.ovebotai-page-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.ovebotai-page-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+.ovebotai-page-item:hover .ovebotai-page-title {
+	color: #2271b1;
+}
+
+.ovebotai-page-url {
+	font-size: 11px;
+	color: #787c82;
+	text-decoration: none;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	max-width: 100%;
+}
+
+.ovebotai-page-url:hover {
+	color: #2271b1;
+	text-decoration: underline;
+}
+
+.ovebotai-ext-icon {
+	font-size: 12px;
+	width: 12px;
+	height: 12px;
+	flex-shrink: 0;
+	opacity: 0.6;
+}
+
+/* ── Product count badge ─────────────────────────────────────────────────── */
+
+.ovebotai-count-badge {
+	display: inline-block;
+	background: #00a32a;
+	color: #fff;
+	border-radius: 12px;
+	padding: 1px 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* ── Sync step ───────────────────────────────────────────────────────────── */
+
+.ovebotai-spinner-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 32px 0;
+	color: #50575e;
+}
+
+.ovebotai-spinner {
+	display: inline-block;
+	width: 36px;
+	height: 36px;
+	border: 3px solid #c3c4c7;
+	border-top-color: #2271b1;
+	border-radius: 50%;
+	animation: oveSpin 0.8s linear infinite;
+}
+
+@keyframes oveSpin { to { transform: rotate(360deg); } }
+
+.ovebotai-done-icon {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: #00a32a;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 16px;
+}
+
+.ovebotai-done-icon .dashicons {
+	font-size: 34px;
+	width: 34px;
+	height: 34px;
+}
+
+.ovebotai-sync-done {
+	text-align: center;
+	padding: 20px 0;
+}
+
+.ovebotai-done-actions {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ovebotai-btn-muted {
+	opacity: 0.6;
+}
+
+.ovebotai-btn-muted:hover {
+	opacity: 0.85;
+}
+
+/* ── Setup nav ───────────────────────────────────────────────────────────── */
+
+.ovebotai-setup-nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 16px 28px 24px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* ── Notices ─────────────────────────────────────────────────────────────── */
+
+/* ── Dashboard cards ─────────────────────────────────────────────────────── */
+
+.ovebotai-dashboard-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	margin: 24px 0 28px;
+}
+
+@media (max-width: 782px) {
+	.ovebotai-dashboard-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ovebotai-dash-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 28px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	text-decoration: none;
+	color: #1d2327;
+	font-weight: 600;
+	font-size: 14px;
+	transition: border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.ovebotai-dash-card:hover {
+	border-color: #2271b1;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+	color: #2271b1;
+}
+
+.ovebotai-dash-card-icon {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	line-height: 1;
+	color: #2271b1;
+}
+
+.ovebotai-dash-card-wide {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	margin: 0 0 28px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+}
+
+.ovebotai-dash-card-wide-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.ovebotai-dash-card-wide-label .dashicons {
+	color: #2271b1;
+}
+
+.ovebotai-kb-summary {
+	margin-top: -6px;
+	margin-bottom: 12px;
+}
+
+.ovebotai-dash-card-wide-count {
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1;
+	text-align: right;
+	text-decoration: none;
+}
+
+a.ovebotai-dash-card-wide-count:hover { text-decoration: underline; }
+
+.ovebotai-dash-card-wide-count.is-positive { color: #00a32a; }
+.ovebotai-dash-card-wide-count.is-zero     { color: #8c8f94; }
+
+/* ── Dashboard knowledge base list ───────────────────────────────────────── */
+/* Flush against the fieldset body instead of its own bordered/shaded box -
+   .ovebotai-pages-list's border+background make sense in the setup wizard
+   (a standalone checkbox picker), but nested inside a fieldset that already
+   has its own border+background, it reads as a box-within-a-box. */
+
+.ovebotai-kb-list {
+	border: none;
+	border-radius: 0;
+	background: none;
+	padding: 0;
+	max-height: none;
+	overflow-y: visible;
+	gap: 0;
+}
+
+.ovebotai-kb-list .ovebotai-page-item {
+	justify-content: space-between;
+	cursor: default;
+	border: 0;
+	border-bottom: 1px solid #f0f0f1;
+	border-radius: 0;
+	padding: 10px 4px;
+}
+
+.ovebotai-kb-list .ovebotai-page-item:last-child {
+	border-bottom: 0;
+	padding-bottom: 4px;
+}
+
+.ovebotai-kb-item-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.ovebotai-kb-list .ovebotai-page-item:hover {
+	background: none;
+	border-color: transparent;
+	border-bottom-color: #f0f0f1;
+}
+
+.ovebotai-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	border-radius: 4px;
+	padding: 10px 14px;
+	margin: 12px 0;
+	font-size: 13px;
+}
+
+.ovebotai-notice::before {
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1.4;
+	flex-shrink: 0;
+}
+
+.ovebotai-notice p { margin: 0; }
+.ovebotai-notice-error   { background: #fcf0f1; border-left: 4px solid #d63638; color: #d63638; }
+.ovebotai-notice-error::before   { content: "\f534"; }
+.ovebotai-notice-warning { background: #fff8e5; border-left: 4px solid #dba617; color: #614200; }
+.ovebotai-notice-warning::before { content: "\f534"; }
+.ovebotai-notice-success { background: #edfaef; border-left: 4px solid #00a32a; color: #1a6a26; }
+.ovebotai-notice-success::before { content: "\f147"; }
+
+/* ── Settings header ─────────────────────────────────────────────────────── */
+
+.ovebotai-settings-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 20px 0 24px;
+}
+
+.ovebotai-settings-header h1 {
+	margin: 0;
+	font-size: 20px;
+}
+
+.ovebotai-back-link,
+.ovebotai-back-link:hover,
+.ovebotai-back-link:focus,
+.ovebotai-back-link:focus-visible,
+.ovebotai-back-link:active {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	line-height: normal;
+	font-size: 12px;
+	font-weight: 600;
+	color: #2271b1;
+	background: #f0f6fc;
+	border: 1px solid #c8dff5 !important;
+	border-radius: 4px;
+	padding: 4px 10px;
+	margin: -12px 0 20px;
+	text-decoration: none;
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+.ovebotai-back-link .dashicons {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 14px;
+}
+
+.ovebotai-back-link:hover,
+.ovebotai-back-link:focus,
+.ovebotai-back-link:focus-visible {
+	color: #fff;
+	background: #2271b1;
+	border-color: #2271b1 !important;
+}
+
+.ovebotai-connection-badge {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: #50575e;
+	background: #edfaef;
+	border: 1px solid #b8e6c1;
+	border-radius: 20px;
+	padding: 5px 14px;
+}
+
+.ovebotai-status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #c3c4c7;
+	flex-shrink: 0;
+}
+
+.ovebotai-status-dot.is-connected { background: #00a32a; }
+
+.ovebotai-disconnect-btn,
+.ovebotai-disconnect-btn:hover,
+.ovebotai-disconnect-btn:focus,
+.ovebotai-disconnect-btn:focus-visible,
+.ovebotai-disconnect-btn:active {
+	color: #d63638 !important;
+	font-size: 12px !important;
+	text-decoration: none !important;
+	border: 0 !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	background: none !important;
+}
+
+.ovebotai-disconnect-btn:hover,
+.ovebotai-disconnect-btn:focus,
+.ovebotai-disconnect-btn:focus-visible { text-decoration: underline !important; }
+
+/* ── Save notice ─────────────────────────────────────────────────────────── */
+
+/* No "display: none" here on purpose - the markup starts with an inline
+   style="display:none" instead. jQuery's .slideDown()/.show() clear that
+   inline style rather than replacing it with "block", so this flex layout
+   (icon beside text, not stacked above it) is what takes over once shown. */
+.ovebotai-save-notice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border-radius: 4px;
+	padding: 10px 14px;
+	margin-bottom: 16px;
+	font-size: 13px;
+}
+
+.ovebotai-save-notice::before {
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+/* ── Fieldsets ───────────────────────────────────────────────────────────── */
+
+.ovebotai-fieldset {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin-bottom: 20px;
+}
+
+.ovebotai-fieldset-legend {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 13px;
+	color: #1d2327;
+	padding: 12px 20px;
+	border-bottom: 1px solid #f0f0f1;
+	background: #f6f7f7;
+	border-radius: 4px 4px 0 0;
+}
+
+.ovebotai-fieldset-legend .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: #2271b1;
+}
+
+.ovebotai-fieldset-intro {
+	margin-top: 0;
+	margin-bottom: 15px !important;
+}
+
+.ovebotai-fieldset-body {
+	padding: 16px 20px;
+}
+
+/* ── Fields ──────────────────────────────────────────────────────────────── */
+
+.ovebotai-field {
+	margin-bottom: 16px;
+}
+
+.ovebotai-field:last-child { margin-bottom: 0; }
+
+.ovebotai-field > .regular-text {
+	width: 100%;
+}
+
+.ovebotai-field > label {
+	display: block;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: #50575e;
+	margin-bottom: 6px;
+}
+
+.ovebotai-field-switch {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px 16px;
+}
+
+.ovebotai-field-switch > label {
+	/* Nudges the label down so its own line sits vertically centered
+	   against the switch (22px tall) next to it, instead of both just
+	   sharing a flex-start top edge. */
+	padding-top: 3px;
+	margin-bottom: 0;
+}
+
+.ovebotai-field-switch .ovebotai-switch-wrap {
+	flex-shrink: 0;
+}
+
+.ovebotai-field-switch > .description {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.ovebotai-field-info code {
+	background: #f0f0f1;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+/* ── Toggle switch ───────────────────────────────────────────────────────── */
+
+.ovebotai-switch-wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ovebotai-switch {
+	position: relative;
+	display: inline-block;
+	width: 40px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+.ovebotai-switch input { opacity: 0; width: 0; height: 0; }
+
+.ovebotai-switch-slider {
+	position: absolute;
+	inset: 0;
+	background: #c3c4c7;
+	border-radius: 22px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.ovebotai-switch-slider::before {
+	content: '';
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	top: 3px;
+	left: 3px;
+	transition: transform 0.2s;
+}
+
+.ovebotai-switch input:checked + .ovebotai-switch-slider { background: #2271b1; }
+.ovebotai-switch input:checked + .ovebotai-switch-slider::before { transform: translateX(18px); }
+
+.ovebotai-switch-lbl { font-size: 13px; color: #50575e; min-width: 63px; }
+
+/* ── Appearance grid ─────────────────────────────────────────────────────── */
+
+.ovebotai-appearance-panel {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.ovebotai-appearance-subhead {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #8c8f94;
+	margin: 20px 0 12px;
+}
+
+.ovebotai-appearance-subhead:first-child {
+	margin-top: 0;
+}
+
+.ovebotai-appearance-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 24px;
+}
+
+.ovebotai-appearance-grid select {
+	width: 100%;
+}
+
+@media (max-width: 600px) {
+	.ovebotai-appearance-grid { grid-template-columns: 1fr; }
+}
+
+.ovebotai-field-full {
+	grid-column: 1 / -1;
+}
+
+.ovebotai-combo-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+}
+
+.ovebotai-combo-row select,
+.ovebotai-combo-row input.regular-text {
+	flex: 1 1 220px;
+	min-width: 0;
+	width: auto;
+}
+
+.ovebotai-combo-sub {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.ovebotai-combo-sub .small-text {
+	width: 70px;
+}
+
+.ovebotai-combo-suffix {
+	font-size: 12px;
+	color: #787c82;
+	white-space: nowrap;
+}
+
+/* ── Color input ─────────────────────────────────────────────────────────── */
+
+.ovebotai-color-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ovebotai-color-wrap input[type="color"] {
+	width: 36px;
+	height: 36px;
+	padding: 2px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	cursor: pointer;
+	background: transparent;
+}
+
+/* ── URL row ─────────────────────────────────────────────────────────────── */
+
+.ovebotai-url-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ovebotai-url-row .regular-text {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+}
+
+.ovebotai-regen-hash-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 0 !important;
+	width: 30px;
+	height: 30px;
+	line-height: normal !important;
+}
+
+#oveAppearanceToggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	line-height: normal;
+}
+
+.ovebotai-regen-hash-btn .dashicons,
+#oveAppearanceToggleIcon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+.ovebotai-readonly-url {
+	font-family: monospace;
+	font-size: 12px !important;
+	color: #50575e;
+	background: #f6f7f7 !important;
+}
+
+/* ── Save row ────────────────────────────────────────────────────────────── */
+
+.ovebotai-save-row {
+	position: sticky;
+	bottom: 0px;
+    padding: 10px 20px;
+	background: #fff;
+	overflow: visible;
+}
+
+/* Unsaved-changes attention pulse - a couple of expanding energy rings
+   around the Save button, so it's obvious there's something to do.
+   box-shadow spreads by the same px amount on every side regardless of
+   the button's own (wide, short) aspect ratio, unlike a transform:scale()
+   ring, which would stretch sideways more than it does up/down. */
+#oveSaveBtn.ovebotai-attn {
+	position: relative;
+	z-index: 1;
+	animation: oveSaveWave 1.8s ease-out infinite;
+}
+
+@keyframes oveSaveWave {
+	0%   { box-shadow: 0 0 0 0 rgba(34, 113, 177, 0.55), 0 0 0 0 rgba(34, 113, 177, 0.35); }
+	50%  { box-shadow: 0 0 0 10px rgba(34, 113, 177, 0), 0 0 0 0 rgba(34, 113, 177, 0.35); }
+	100% { box-shadow: 0 0 0 10px rgba(34, 113, 177, 0), 0 0 0 20px rgba(34, 113, 177, 0); }
+}
+
+.ovebotai-status-badge {
+	flex-shrink: 0;
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	border-radius: 10px;
+	padding: 1px 8px;
+	cursor: default;
+}
+
+.ovebotai-status-badge.is-active {
+	color: #1a6a26;
+	background: #edfaef;
+	border: 1px solid #b8e6c1;
+}
+
+.ovebotai-status-badge.is-inactive {
+	color: #614200;
+	background: #fff8e5;
+	border: 1px solid #dba617;
+}
+
+/* ── Connection badge variants ───────────────────────────────────────────── */
+
+.ovebotai-connection-badge.is-warn {
+	background: #fff8e5;
+	border-color: #dba617;
+	color: #614200;
+}
+
+.ovebotai-status-dot.is-disconnected { background: #dba617; }
+
+.ovebotai-reconnect-btn {
+	color: #2271b1 !important;
+	font-weight: 600 !important;
+}
+
+.ovebotai-reconnect-btn:hover { text-decoration: underline !important; }
+
+/* ── Inline per-page KB sync result (setup wizard, step 2) ───────────────── */
+
+/* The item must be a positioning context for the corner message. */
+.ovebotai-page-item {
+	position: relative;
+}
+
+.ovebotai-page-msg {
+	position: absolute;
+	top: 4px;
+	right: 8px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	max-width: 55%;
+	text-align: right;
+	pointer-events: none;
+}
+
+.ovebotai-page-msg:empty {
+	display: none;
+}
+
+.ovebotai-page-msg.is-error { color: #d63638; }
+.ovebotai-page-msg.is-ok    { color: #00a32a; }
+
+/* ── Radio list (product source choice) ─────────────────────────────────── */
+
+.ovebotai-radio-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ovebotai-radio-item {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	cursor: pointer;
+	padding: 12px 14px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.ovebotai-radio-item:hover {
+	background: #f0f6fc;
+	border-color: #c8dff5;
+}
+
+/* min-width has to be reset too: wp-admin sets min-width:1rem on radios, which
+   would otherwise keep the "hidden" input 16px wide. */
+.ovebotai-radio-item input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	min-width: 0;
+	margin: 0;
+	pointer-events: none;
+}
+
+/* box-sizing is explicit: wp-admin has no global border-box reset, so without
+   it the border would grow the mark to 22px and throw the dot off-centre. */
+.ovebotai-radio-mark {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	margin-top: 2px;
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	border: 2px solid #8c8f94;
+	border-radius: 50%;
+	background: #fff;
+	position: relative;
+	transition: border-color 0.15s;
+}
+
+.ovebotai-radio-item input[type="radio"]:checked + .ovebotai-radio-mark {
+	border-color: #2271b1;
+}
+
+/* Centred by transform rather than fixed offsets, so the dot stays put if the
+   mark's size or border width ever changes. */
+.ovebotai-radio-item input[type="radio"]:checked + .ovebotai-radio-mark::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #2271b1;
+}
+
+.ovebotai-radio-info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.ovebotai-radio-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+.ovebotai-radio-info .description {
+	margin: 0;
+}
+
+/* ── Finish screen: prominent "check your Ovebot.ai settings" tip ────────── */
+
+.ovebotai-done-tip {
+	font-weight: 700;
+	font-size: 15px;
+}
+
+/* ── Disabled dashboard chat card (chat widget turned off) ───────────────── */
+
+.ovebotai-dash-card.is-disabled {
+	border-style: dashed;
+	background: #f6f7f7;
+	color: #787c82;
+	font-weight: 500;
+}
+
+.ovebotai-dash-card.is-disabled .ovebotai-dash-card-icon {
+	color: #8c8f94;
+}
+
+.ovebotai-dash-card.is-disabled:hover {
+	border-color: #2271b1;
+	color: #2271b1;
+	box-shadow: none;
+}
+
+/* ── "Highlight this field" deep-link pulse (settings) ───────────────────── */
+
+.ovebotai-pulse {
+	animation: ovebotai-pulse-ring 0.9s ease-out 3;
+	border-radius: 6px;
+}
+
+@keyframes ovebotai-pulse-ring {
+	0%   { box-shadow: 0 0 0 0 rgba(34, 113, 177, 0.5); }
+	70%  { box-shadow: 0 0 0 10px rgba(34, 113, 177, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(34, 113, 177, 0); }
+}
+
+/* ── Version badge (admin header, task 1) ────────────────────────────────── */
+
+.ovebotai-version-badge {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	color: #615ED6;
+	background: #f0efff;
+	border: 1px solid #d6d3f5;
+	border-radius: 10px;
+	padding: 3px 8px;
+	vertical-align: middle;
+}
+
+/* ── "Advanced settings" recommend panel (dashboard, task 2) ─────────────── */
+
+.ovebotai-recommend-panel {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 20px;
+	margin: 0 0 28px;
+	background: linear-gradient(135deg, #f5f4ff 0%, #eef0ff 100%);
+	border: 1px solid #615ED6;
+	border-left-width: 4px;
+	border-radius: 6px;
+	text-decoration: none;
+	color: #1d2327;
+	box-shadow: 0 1px 4px rgba(97, 94, 214, 0.12);
+	transition: box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ovebotai-recommend-panel:hover {
+	color: #1d2327;
+	box-shadow: 0 4px 12px rgba(97, 94, 214, 0.22);
+	transform: translateY(-1px);
+}
+
+.ovebotai-recommend-panel-icon {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+	color: #615ED6;
+	flex-shrink: 0;
+}
+
+.ovebotai-recommend-panel-body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ovebotai-recommend-panel-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.ovebotai-recommend-panel-desc {
+	font-size: 13px;
+	color: #50575e;
+}
+
+.ovebotai-recommend-panel-cta {
+	flex-shrink: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: #615ED6;
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.ovebotai-recommend-panel {
+		flex-wrap: wrap;
+	}
+	.ovebotai-recommend-panel-cta {
+		width: 100%;
+	}
+}
+
+/* ── Status warnings: recommendation / order tracking off (tasks 9 + 10) ──── */
+
+.ovebotai-status-warning {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 20px;
+	margin: 0 0 28px;
+	background: #fff8e5;
+	border: 1px solid #dba617;
+	border-left-width: 4px;
+	border-radius: 6px;
+}
+
+.ovebotai-status-warning-icon {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	color: #dba617;
+	flex-shrink: 0;
+}
+
+.ovebotai-status-warning-body {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.ovebotai-status-warning-title {
+	font-size: 14px;
+	font-weight: 700;
+	color: #614200;
+}
+
+.ovebotai-status-warning-desc {
+	font-size: 13px;
+	color: #614200;
+}
+
+.ovebotai-status-warning-desc a {
+	color: #8a5a00;
+	font-weight: 600;
+}
+
